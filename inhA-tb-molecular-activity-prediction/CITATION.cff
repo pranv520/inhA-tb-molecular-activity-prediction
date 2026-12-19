@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+title: "Scaffold-grouped QSAR benchmark for InhA (M. tuberculosis) IC50 data"
+message: "If you use this work, please cite it."
+authors:
+  - given-names: Pranav
+    family-names: "<SURNAME>"
+type: software

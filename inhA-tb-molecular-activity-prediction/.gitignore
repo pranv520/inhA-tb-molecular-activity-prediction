@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+*.pkl
+*.joblib
+# large raw database exports (retrieve instead, see data/README.md)
+BindingDB_All*.tsv
+chembl_*.db
+*.zip

@@ -1,0 +1,27 @@
+{
+  "target": "InhA (M. tuberculosis enoyl-ACP reductase)",
+  "label": "pIC50 from exact IC50 (relation '='), one value per unique InChIKey connectivity block",
+  "dataset": "data/processed/inha_ic50_clean.csv",
+  "n_compounds": 390,
+  "n_scaffolds": 164,
+  "features": {
+    "morgan": {
+      "radius": 2,
+      "fpSize": 2048,
+      "type": "count"
+    },
+    "rdkit_descriptors_kept": 191,
+    "maccs": true,
+    "kernel": "MinMax (Tanimoto for counts)"
+  },
+  "cv": {
+    "scheme": "scaffold-grouped",
+    "outer_folds": 5,
+    "seed_base": 42,
+    "inner_tuning_folds": 3,
+    "repeats_reported": 3,
+    "note": "Report design is 5 folds x 3 repeats. Script default is 5 repeats; not used."
+  },
+  "command": "python src/inha_benchmark.py data/processed/inha_ic50_clean.csv results_run 3",
+  "status": "Reproduced end to end from BindingDB extract (19 Dec 2026)"
+}

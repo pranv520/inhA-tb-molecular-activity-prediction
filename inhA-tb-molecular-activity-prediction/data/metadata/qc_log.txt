@@ -1,0 +1,9 @@
+ChEMBL-derived rows: 402  unique compounds (connectivity): 390
+BindingDB rows: 532
+Corrupted records removed (no PMID, DOI 10.1007/s00044-010-9518-8): 21 rows, 21 compounds
+Compounds only in ChEMBL-derived table: 55
+FINAL exact-IC50 compounds: 390  tiers: {'B': 316, 'C': 56, 'A': 18}
+pIC50 spike check - compounds within 4.5±0.01: 2
+PAINS-flagged: 75
+Censored-only compounds (new vs exact set): 48; label counts: {'inactive_below_bound': 44, 'unclear': 4}
+Ki/Kd compounds: 46; of which not in IC50 set: 12
