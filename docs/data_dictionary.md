@@ -26,7 +26,14 @@ Ki/Kd values, kept separate from IC50. Columns: conn, endpoint (KI/KD), std_smil
 ## data/raw/inha_ic50_molecule_level.csv (402 rows)
 ChEMBL-derived, molecule-level. Columns: inchikey, canonical_smiles, molecule_chembl_id, n_measurements, n_documents, nM_geomean, log_range, pIC50, conflict_gt2log.
 
-## results/
+## results/metrics/
+- summary_metrics.csv: per model: MAE, MAE_sd_across_repeats, MAE_sd_across_folds (15 values), MAE_boot95_lo/hi (bootstrap over compounds), RMSE, R2, Spearman. Sorted by MAE.
+- fold_metrics_all.csv: model, repeat, fold, n_test, MAE, RMSE, R2, Spearman. 180 rows.
+
+## results/predictions/
+- oof_rep0.csv, oof_rep1.csv, oof_rep2.csv: conn, repeat, pIC50_true, fold, max_sim_to_train (max Tanimoto similarity of the compound to the training set of its fold), then one prediction column per model.
+
+## results/ (earlier files)
 - folds_3repeats.csv: fold (0-4) per compound per repeat (rep0..rep2), keyed by conn.
 - oof_predictions_repeat0.csv: out-of-fold predictions from repeat 0, one column per model.
 - cv_results_3repeats.csv: mean and SD across repeats of pooled out-of-fold metrics.

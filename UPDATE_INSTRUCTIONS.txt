@@ -1,0 +1,7 @@
+Copy these files over your local repo folder (same paths). LICENSE and CITATION.cff are NOT included, so your edits stay.
+Then, inside the repo folder:
+  git rm notebooks/InhA_v3_colab_runner_ORIGINAL.ipynb
+  git add .
+  git commit -m "Save all fold/repeat predictions and metrics; replace notebook; update docs"
+  git push
+If you edited README.md yourself, compare before overwriting.

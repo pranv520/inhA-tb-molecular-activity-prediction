@@ -11,11 +11,14 @@
 - bindingdb_long.csv has 534 rows. The script uses 532; the 2 dropped have no usable structure.
 - Not included: BindingDB_All.tsv (too large), and targets.csv for extract_bindingdb.py (target InhA, accession P9WGR1).
 
-## Not reproduced yet
-- The Colab notebook (InhA_v3) has no saved outputs. Its benchmark cell uses flags (--repeats, --out_dir) that inha_benchmark.py does not accept, and its last cell is a syntax error. It is kept as ORIGINAL and should not be run as is.
-- The report's "MAE 0.562 +/- 0.012" does not match this run. The script's MAE_sd is the SD across repeats of the pooled out-of-fold MAE and is 0.004 for this model with 3 repeats. What the 0.012 represents is undetermined.
-- Report says seven models. The script runs twelve. The report should list the same set as results.csv.
-- The report uses 3 repeats, the same as the run here. The script default is 5; not used.
-- Per-fold metrics are not saved. Only pooled per-repeat metrics are, and out-of-fold predictions only for repeat 0.
-- Descriptor variance filter (std > 1e-8) is computed on all 390 compounds before CV. It uses no labels, but is a small deviation from fully fold-internal preprocessing.
-- 4 of the 12 merged duplicate pairs in the 402-row data had different pIC50 values. The current pipeline takes the median across documents, so this is handled, but it should be stated in the methods.
+## Resolved
+- Notebook: replaced by notebooks/InhA_reproduce_cv.ipynb. Executed end to end without errors (test run, 1 repeat).
+- Fold-level outputs: inha_cv_full.py saves out-of-fold predictions for every compound, model and repeat (results/predictions/oof_rep*.csv, with fold id and max training similarity), and metrics for each of the 180 model/fold/repeat combinations (results/metrics/fold_metrics_all.csv). Metrics match the earlier run (MAE and R2 differences 0.000), and fold ids match results/predictions/folds_3repeats.csv.
+- Uncertainty: the report's "0.562 +/- 0.012" does not match any quantity computed here. Options for the best model: SD across repeats 0.004, SD across the 15 folds 0.063, bootstrap 95% interval 0.514-0.611. The closest number to 0.012 is 0.011, the SD across repeats of RF on Morgan counts only, which may be a row mix-up. This is unverified. The report should quote the bootstrap interval, or state exactly what an SD refers to.
+
+## Open
+- Report says seven models. The code runs twelve. The report should list the same set as summary_metrics.csv.
+- Compound identity uses the InChIKey connectivity block. 12 of 390 compounds merge different drawings. 8 are the same compound with and without stereochemistry. 4 are real stereoisomer pairs with pIC50 differences of 0.44, 0.10, 0.09 and 0.00. Scaffold folds keep them together, so there is no leakage. A sensitivity run without the 4 pairs has not been done.
+- 79 of 390 compounds have at least one undefined stereocentre.
+- Descriptor variance filter (std > 1e-8) is computed on all 390 compounds before CV. It uses no labels, but it is not fold-internal.
+- Replicate documents for one compound are combined by median across documents. Mention this in the methods.
